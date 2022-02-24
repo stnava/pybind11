@@ -233,15 +233,9 @@ struct npy_api {
     PyObject *(*PyArray_Squeeze_)(PyObject *);
     // Unused. Not removed because that affects ABI of the class.
     int (*PyArray_SetBaseObject_)(PyObject *, PyObject *);
-<<<<<<< HEAD
-    PyObject* (*PyArray_Resize_)(PyObject*, PyArray_Dims*, int, int);
-  PyObject* (*PyArray_Newshape_)(PyObject*, PyArray_Dims*, int);
-    PyObject* (*PyArray_View_)(PyObject*, PyObject*, PyObject*);
-=======
     PyObject *(*PyArray_Resize_)(PyObject *, PyArray_Dims *, int, int);
     PyObject *(*PyArray_Newshape_)(PyObject *, PyArray_Dims *, int);
     PyObject *(*PyArray_View_)(PyObject *, PyObject *, PyObject *);
->>>>>>> da15bb206c21be7180bd428e4e69907756eb70dc
 
 private:
     enum functions {
@@ -264,13 +258,7 @@ private:
         API_PyArray_DescrConverter = 174,
         API_PyArray_EquivTypes = 182,
         API_PyArray_GetArrayParamsFromObject = 278,
-<<<<<<< HEAD
-        API_PyArray_Squeeze = 136,
-        API_PyArray_SetBaseObject = 282,
-        API_PyArray_View = 137
-=======
         API_PyArray_SetBaseObject = 282
->>>>>>> da15bb206c21be7180bd428e4e69907756eb70dc
     };
 
     static npy_api lookup() {
@@ -302,10 +290,6 @@ private:
         DECL_NPY_API(PyArray_EquivTypes);
         DECL_NPY_API(PyArray_GetArrayParamsFromObject);
         DECL_NPY_API(PyArray_SetBaseObject);
-<<<<<<< HEAD
-        DECL_NPY_API(PyArray_View);
-=======
->>>>>>> da15bb206c21be7180bd428e4e69907756eb70dc
 
 #undef DECL_NPY_API
         return api;
@@ -958,7 +942,7 @@ public:
         auto& api = detail::npy_api::get();
         return reinterpret_steal<array>(api.PyArray_View_(m_ptr, dtype::from_args(pybind11::str(dtype)).release().ptr(), NULL));
     }
-  
+
     /// Ensure that the argument is a NumPy array
     /// In case of an error, nullptr is returned and the Python error is cleared.
     static array ensure(handle h, int ExtraFlags = 0) {
